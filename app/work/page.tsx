@@ -1,6 +1,6 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { WorkIndex } from "@/components/interface/WorkIndex";
-import { getWorkProjects } from "@/lib/work-projects";
+import { WORK_PROJECTS } from "@/lib/work-projects";
 
 export const dynamic = "force-dynamic";
 
@@ -11,11 +11,6 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#F5F5F5",
-};
-
-export default async function WorkPage() {
-  const projects = await getWorkProjects();
-  return <WorkIndex projects={projects} />;
+export default function WorkPage() {
+  return <WorkIndex projects={WORK_PROJECTS} />;
 }

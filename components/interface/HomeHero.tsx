@@ -25,13 +25,6 @@ export function HomeHero() {
         </svg>
       </Link>
 
-      <div
-        id="model-stage"
-        className="pointer-events-none absolute top-0 right-0 z-[1] h-[min(68svh,640px)] w-[min(62vw,760px)]"
-        data-stage="model"
-        aria-hidden="true"
-      />
-
       <div className="relative z-[2] flex max-w-[min(46rem,100%)] flex-col items-start gap-[10px] md:max-w-[min(48rem,68%)] md:gap-3">
         <p className="m-0 font-[family-name:var(--font-family-heading)] text-[12px] leading-[1.2] font-normal tracking-[-0.01em] text-content-primary md:text-[13px]">
           1. (Intro)

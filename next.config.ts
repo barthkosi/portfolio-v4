@@ -6,6 +6,10 @@ import createMDX from "@next/mdx";
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
 };
 
