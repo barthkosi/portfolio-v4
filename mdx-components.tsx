@@ -93,7 +93,7 @@ export function Figure({
   const numericHeight = typeof height === "number" ? height : undefined;
 
   return (
-    <figure className="my-8 flex w-full flex-col gap-2 lg:-mx-8 lg:w-[calc(100%+64px)]">
+    <figure className="flex w-full flex-col lg:-mx-8 lg:w-[calc(100%+64px)]">
       <img
         src={resolved}
         alt={alt ?? caption ?? ""}
@@ -102,7 +102,7 @@ export function Figure({
         className="block h-auto w-full max-w-none rounded-[16px] bg-background-secondary"
       />
       {caption ? (
-        <figcaption className="label-sm m-0 text-center text-content-primary">
+        <figcaption className="blog-caption m-0 text-center text-content-primary">
           {caption}
         </figcaption>
       ) : null}
@@ -134,7 +134,7 @@ export function Video({
   if (!resolved) return null;
 
   return (
-    <figure className="my-8 flex w-full flex-col gap-2 lg:-mx-8 lg:w-[calc(100%+64px)]">
+    <figure className="flex w-full flex-col lg:-mx-8 lg:w-[calc(100%+64px)]">
       <video
         {...props}
         src={resolved}
@@ -144,7 +144,7 @@ export function Video({
         className="block h-auto w-full max-w-none rounded-[16px] bg-background-secondary"
       />
       {caption ? (
-        <figcaption className="label-sm m-0 text-center text-content-primary">
+        <figcaption className="blog-caption m-0 text-center text-content-primary">
           {caption}
         </figcaption>
       ) : null}
@@ -189,20 +189,13 @@ export function CodeBlock({
 }) {
   return (
     <div className="my-8 lg:-mx-4 lg:w-[calc(100%+32px)]">
-      <div className="rounded-[28px] border border-border-default bg-background-secondary p-6 sm:p-8 lg:p-10">
-        <div className="overflow-hidden rounded-xl border border-border-default bg-background-primary">
-          <div className="flex items-center gap-1.5 border-b border-border-default px-4 py-3">
-            <span className="size-2.5 rounded-full bg-content-primary" />
-            <span className="size-2.5 rounded-full bg-content-primary" />
-            <span className="size-2.5 rounded-full bg-content-primary" />
-            {language ? (
-              <span className="label-sm ml-2 text-content-primary">{language}</span>
-            ) : null}
+      <div className="blog-code-block overflow-hidden text-content-primary">
+        {language ? (
+          <div className="border-b border-border-default px-4 py-3">
+            <span className="blog-eyebrow text-content-primary">{language}</span>
           </div>
-          <pre className="body-xs m-0 overflow-x-auto p-4 font-mono text-content-primary [&_code]:bg-transparent [&_code]:p-0 [&_code]:font-mono [&_code]:shadow-none">
-            {children}
-          </pre>
-        </div>
+        ) : null}
+        <pre className="m-0 overflow-x-auto p-4 text-content-primary">{children}</pre>
       </div>
     </div>
   );
@@ -282,23 +275,17 @@ const components: MDXComponents = {
   ),
   a: MdxLink,
   ul: ({ children, ...props }: HTMLAttributes<HTMLUListElement>) => (
-    <ul
-      {...props}
-      className="blog-body list-disc pl-[1.625em] text-content-primary"
-    >
+    <ul {...props} className="blog-body list-disc text-content-primary">
       {children}
     </ul>
   ),
   ol: ({ children, ...props }: OlHTMLAttributes<HTMLOListElement>) => (
-    <ol
-      {...props}
-      className="blog-body list-decimal pl-[1.625em] text-content-primary"
-    >
+    <ol {...props} className="blog-body list-decimal text-content-primary">
       {children}
     </ol>
   ),
   li: ({ children, ...props }: HTMLAttributes<HTMLLIElement>) => (
-    <li {...props} className="my-2 pl-1 text-content-primary">
+    <li {...props} className="text-content-primary">
       {children}
     </li>
   ),
@@ -308,16 +295,14 @@ const components: MDXComponents = {
   }: BlockquoteHTMLAttributes<HTMLQuoteElement>) => (
     <blockquote
       {...props}
-      className="blog-body my-[1.6em] border-l border-border-default pl-4 font-normal text-content-primary not-italic [&_p]:my-0"
+      className="blog-body text-content-primary [&_p]:my-0"
     >
       {children}
     </blockquote>
   ),
-  hr: () => (
-    <hr className="my-[3em] border-0 border-t border-border-default" />
-  ),
+  hr: () => <hr />,
   strong: ({ children, ...props }: HTMLAttributes<HTMLElement>) => (
-    <strong {...props} className="font-medium text-content-primary">
+    <strong {...props} className="text-content-primary">
       {children}
     </strong>
   ),
@@ -338,10 +323,7 @@ const components: MDXComponents = {
       );
     }
     return (
-      <code
-        {...props}
-        className="rounded-[6px] bg-background-secondary px-[0.35em] py-[0.1em] font-mono font-normal text-content-primary"
-      >
+      <code {...props} className="blog-code text-content-primary">
         {children}
       </code>
     );
@@ -368,7 +350,7 @@ const components: MDXComponents = {
     <div className="my-8 overflow-x-auto">
       <table
         {...props}
-        className="blog-body w-full border-collapse text-left text-content-primary"
+        className="blog-table w-full border-collapse text-left text-content-primary"
       >
         {children}
       </table>
@@ -377,7 +359,7 @@ const components: MDXComponents = {
   th: ({ children, ...props }: HTMLAttributes<HTMLTableCellElement>) => (
     <th
       {...props}
-      className="border-b border-border-default px-3 py-2 font-medium text-content-primary"
+      className="border-b border-border-default px-3 text-content-primary"
     >
       {children}
     </th>
@@ -385,7 +367,7 @@ const components: MDXComponents = {
   td: ({ children, ...props }: HTMLAttributes<HTMLTableCellElement>) => (
     <td
       {...props}
-      className="border-b border-border-default px-3 py-2 text-content-primary"
+      className="border-b border-border-default px-3 text-content-primary"
     >
       {children}
     </td>

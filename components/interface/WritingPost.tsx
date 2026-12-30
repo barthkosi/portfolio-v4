@@ -2,15 +2,20 @@ import Link from "next/link";
 import type { ComponentType } from "react";
 import type { MDXProps } from "mdx/types";
 import { useMDXComponents } from "@/mdx-components";
-import { formatWritingDate, type WritingPostMeta } from "@/lib/writing";
+import {
+  formatWritingEyebrowDate,
+  type WritingPostMeta,
+} from "@/lib/writing";
 import { resolveWritingMediaSrc } from "@/lib/writing-media";
 
 export function WritingPost({
   post,
   Content,
+  readMinutes,
 }: {
   post: WritingPostMeta;
   Content: ComponentType<MDXProps>;
+  readMinutes: number;
 }) {
   const cover = resolveWritingMediaSrc(post.coverImage);
   const components = useMDXComponents();
@@ -19,16 +24,23 @@ export function WritingPost({
     <div className="min-h-svh bg-background-primary text-content-primary">
       <article className="relative mx-auto w-full max-w-[1200px] px-6 pt-28 pb-16 sm:px-8 sm:pt-32">
         <header className="mx-auto flex max-w-[52rem] flex-col items-center text-center">
-          <p className="label-sm m-0 flex flex-wrap items-center justify-center gap-x-2 text-content-primary">
-            {post.genre.length > 0 ? <span>{post.genre.join(", ")}</span> : null}
+          <p className="blog-eyebrow m-0 flex flex-wrap items-center justify-center gap-x-2 gap-y-3 text-content-primary">
+            {post.genre.length > 0 ? (
+              <span className="uppercase tracking-[0.02em]">
+                {post.genre.join(", ")}
+              </span>
+            ) : null}
             <Link
               href="/writing"
-              className="border-l border-border-default pl-4 text-content-primary no-underline"
+              className="ml-2 border-l border-border-default pl-4 text-content-primary no-underline"
             >
               Writing
             </Link>
-            <span className="border-l border-border-default pl-4">
-              <time dateTime={post.date}>{formatWritingDate(post.date)}</time>
+            <span className="ml-2 border-l border-border-default pl-4">
+              <time dateTime={post.date}>
+                {formatWritingEyebrowDate(post.date)}
+              </time>
+              {` · ${readMinutes} min`}
               {post.draft ? " · Draft" : ""}
             </span>
           </p>

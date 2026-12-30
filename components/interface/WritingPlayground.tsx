@@ -9,7 +9,7 @@ export function WritingPlayground({ code }: { code: string }) {
     <div className="my-8 lg:-mx-4 lg:w-[calc(100%+32px)]">
       <Suspense
         fallback={
-          <div className="blog-body rounded-[28px] border border-border-default bg-background-secondary p-6 text-content-primary sm:p-8 lg:p-10">
+          <div className="blog-code-block p-4 text-content-primary">
             Loading playground
           </div>
         }

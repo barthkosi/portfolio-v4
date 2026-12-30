@@ -33,12 +33,12 @@ export function HomeHero() {
       />
 
       <div className="relative z-[2] flex max-w-[min(46rem,100%)] flex-col items-start gap-[10px] md:max-w-[min(48rem,68%)] md:gap-3">
-        <p className="label-sm m-0 text-content-primary">
+        <p className="m-0 font-[family-name:var(--font-family-heading)] text-[12px] leading-[1.2] font-normal tracking-[-0.01em] text-content-primary md:text-[13px]">
           1. (Intro)
         </p>
         <h1
           id="hero-statement"
-          className="h1 m-0 max-w-[28em] text-pretty text-content-primary md:max-w-[32em]"
+          className="m-0 max-w-[28em] font-[family-name:var(--font-family-heading)] text-[clamp(22px,5.4vw,28px)] leading-[1.1] font-normal tracking-[-0.03em] text-pretty text-content-primary md:max-w-[32em] md:max-[1199px]:text-[clamp(28px,2.35vw,34px)] min-[1200px]:text-[32px]"
         >
           Barth is a design engineer at Vyuba Studios, crafting intuitive
           digital products. Over 4+ years he has shaped thoughtful user

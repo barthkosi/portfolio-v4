@@ -27,7 +27,7 @@ export function WorkIndex({ projects }: { projects: WorkProject[] }) {
             />
           </svg>
         </Link>
-        <h1 className="h1 m-0">
+        <h1 className="m-0 font-[family-name:var(--font-family-heading)] text-[clamp(28px,7.2vw,34px)] leading-[1.15] font-medium tracking-[-0.03em]">
           Projects & Work.
         </h1>
       </header>

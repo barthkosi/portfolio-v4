@@ -61,5 +61,11 @@ export default async function WritingPostPage({
   const post = await getWritingPost(slug);
   if (!post) notFound();
 
-  return <WritingPost post={post.meta} Content={post.Content} />;
+  return (
+    <WritingPost
+      post={post.meta}
+      Content={post.Content}
+      readMinutes={post.meta.readMinutes ?? 1}
+    />
+  );
 }

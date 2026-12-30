@@ -10,7 +10,7 @@ export function WritingIndex({ posts }: { posts: WritingPostMeta[] }) {
     <div className="min-h-svh bg-background-primary text-content-primary">
       <div className="mx-auto w-full max-w-[1200px] px-6 pt-28 pb-16 sm:px-8 sm:pt-32">
         <header className="mx-auto flex max-w-[52rem] flex-col items-center text-center">
-          <p className="label-sm m-0 text-content-primary">
+          <p className="blog-eyebrow m-0 text-content-primary">
             <Link href="/" className="text-content-primary no-underline">
               Home
             </Link>
@@ -37,7 +37,7 @@ export function WritingIndex({ posts }: { posts: WritingPostMeta[] }) {
                       className="block h-auto w-full rounded-[16px] bg-background-secondary"
                     />
                   ) : null}
-                  <p className="label-sm m-0 text-content-primary">
+                  <p className="blog-eyebrow m-0 text-content-primary">
                     <time dateTime={post.date}>{formatWritingDate(post.date)}</time>
                     {post.genre.length > 0 ? ` · ${post.genre.join(", ")}` : ""}
                     {post.draft ? " · Draft" : ""}

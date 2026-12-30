@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Inter } from "next/font/google";
+import { Instrument_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import "@/styles/globals.css";
 
 const headingFont = Instrument_Sans({
   subsets: ["latin"],
+  weight: ["400", "500"],
   variable: "--font-heading",
 });
 
@@ -11,6 +12,12 @@ const bodyFont = Inter({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-body",
+});
+
+const monoFont = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-mono-face",
 });
 
 const SITE_URL = "https://v4.barthkosi.com";
@@ -96,7 +103,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${headingFont.variable} ${bodyFont.variable} bg-background-primary text-content-primary`}
+      className={`${headingFont.variable} ${bodyFont.variable} ${monoFont.variable} bg-background-primary text-content-primary`}
     >
       <body className="bg-background-primary text-content-primary antialiased">
         {children}

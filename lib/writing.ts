@@ -12,6 +12,7 @@ export type WritingFrontmatter = {
   draft: boolean;
   liveLink?: string;
   cardTitle?: string;
+  readMinutes?: number;
 };
 
 export type WritingPostMeta = WritingFrontmatter & {
@@ -57,6 +58,9 @@ function normalizeFrontmatter(
       : {}),
     ...(frontmatter.liveLink ? { liveLink: frontmatter.liveLink } : {}),
     ...(frontmatter.cardTitle ? { cardTitle: frontmatter.cardTitle } : {}),
+    ...(typeof frontmatter.readMinutes === "number"
+      ? { readMinutes: frontmatter.readMinutes }
+      : {}),
   };
 }
 
@@ -108,3 +112,15 @@ export function formatWritingDate(date: string): string {
     timeZone: "UTC",
   });
 }
+
+export function formatWritingEyebrowDate(date: string): string {
+  const parsed = new Date(date.length === 10 ? `${date}T00:00:00Z` : date);
+  if (Number.isNaN(parsed.getTime())) return date;
+  return parsed.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+

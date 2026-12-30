@@ -13,6 +13,7 @@ const withMDX = createMDX({
   options: {
     remarkPlugins: [
       "remark-frontmatter",
+      path.join(projectRoot, "lib/remark-read-minutes.mjs"),
       ["remark-mdx-frontmatter", { name: "frontmatter" }],
       "remark-gfm",
     ],
