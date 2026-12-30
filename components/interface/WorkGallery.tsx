@@ -355,6 +355,12 @@ export function WorkGallery({ projects }: { projects: WorkProject[] }) {
         }
 
         const inViewport = rowBottom >= viewportTop && row.rowTop <= viewBottom;
+        if (inViewport && !reduceMotion) {
+          for (let v = 0; v < row.videos.length; v++) {
+            const video = row.videos[v];
+            if (video?.paused) void video.play().catch(() => {});
+          }
+        }
         const gutterX = row.rowLeft + row.firstLeft;
         const cyl = uniformCylinder(gutterX, viewW, row.cardH);
         const roll = rollAmount(row, now, viewportTop);
@@ -665,6 +671,8 @@ export function WorkGallery({ projects }: { projects: WorkProject[] }) {
     stage.addEventListener("wheel", onWheel, { passive: false });
     stage.querySelectorAll("video").forEach((node) => {
       node.addEventListener("loadedmetadata", onMedia);
+      node.addEventListener("loadeddata", onMedia);
+      node.addEventListener("playing", onMedia);
     });
 
     return () => {
@@ -682,6 +690,8 @@ export function WorkGallery({ projects }: { projects: WorkProject[] }) {
       stage.removeEventListener("wheel", onWheel);
       stage.querySelectorAll("video").forEach((node) => {
         node.removeEventListener("loadedmetadata", onMedia);
+        node.removeEventListener("loadeddata", onMedia);
+        node.removeEventListener("playing", onMedia);
       });
       renderer?.dispose();
     };

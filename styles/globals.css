@@ -50,10 +50,3 @@
     min-height: 100dvh;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .work-gallery__canvas {
-    /* Keep the shared canvas; roll-in and inertia are skipped in script. */
-    opacity: 1;
-  }
-}

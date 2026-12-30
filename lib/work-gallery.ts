@@ -8,7 +8,6 @@ const MAX_THETA = 0.94 * Math.acos(0.5965909090909091);
 const SIN_MAX_THETA = Math.sin(MAX_THETA);
 const COS_MAX_THETA = Math.cos(MAX_THETA);
 
-export const WORK_GAP = GAP;
 export const WORK_FALLBACK_ASPECT = FALLBACK_ASPECT;
 export const WORK_MAX_THETA = MAX_THETA;
 
@@ -26,12 +25,6 @@ export type GalleryCardDraw = {
   radiusCyl: number;
   distance: number;
   textureKey: string | null;
-};
-
-export type GalleryTexture = {
-  width: number;
-  height: number;
-  ready: boolean;
 };
 
 type GpuTexture = {
@@ -416,7 +409,7 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string) {
   return shader;
 }
 
-export function cylinderConstants(axisX: number, viewW: number, firstCardW: number) {
+function cylinderConstants(axisX: number, viewW: number, firstCardW: number) {
   const k = Math.max(axisX, viewW - axisX, 1.2 * firstCardW, 1);
   return { k, radius: 2.1 * k, distance: 1.42 * k };
 }
@@ -472,6 +465,7 @@ export class WorkGalleryRenderer {
   private gpuTextures = new Map<string, GpuTexture>();
   private glTextures = new Map<string, GlTexture>();
   private videoTimes = new Map<string, number>();
+  private videoScratch: HTMLCanvasElement | null = null;
   private maxAniso = 1;
 
   private constructor(
@@ -652,16 +646,50 @@ export class WorkGalleryRenderer {
   }
 
   uploadVideo(key: string, video: HTMLVideoElement) {
-    if (video.readyState < 2 || video.videoWidth < 1 || video.videoHeight < 1) {
+    if (
+      video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA ||
+      video.seeking ||
+      video.videoWidth < 1 ||
+      video.videoHeight < 1
+    ) {
       return false;
     }
     const time = video.currentTime;
     if (this.hasTexture(key) && this.videoTimes.get(key) === time) {
       return false;
     }
+    try {
+      this.uploadSource(key, video, false);
+    } catch {
+      const frame = this.copyVideoFrame(video);
+      if (!frame) return false;
+      try {
+        this.uploadSource(key, frame, false);
+      } catch {
+        return false;
+      }
+    }
     this.videoTimes.set(key, time);
-    this.uploadSource(key, video, false);
     return true;
+  }
+
+  private copyVideoFrame(video: HTMLVideoElement) {
+    const width = video.videoWidth;
+    const height = video.videoHeight;
+    if (!this.videoScratch) this.videoScratch = document.createElement("canvas");
+    const canvas = this.videoScratch;
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    try {
+      ctx.drawImage(video, 0, 0, width, height);
+    } catch {
+      return null;
+    }
+    return canvas;
   }
 
   private uploadSource(
@@ -767,18 +795,31 @@ export class WorkGalleryRenderer {
   ) {
     const gpu = this.gpu!;
     const { width, height } = this.sourceSize(source);
-    let entry = this.gpuTextures.get(key);
-    if (!entry || entry.width !== width || entry.height !== height) {
-      entry?.texture.destroy();
-      const texture = this.createGpuTexture(width, height, mipmaps);
-      entry = { texture, bindGroup: null, width, height };
+    const previous = this.gpuTextures.get(key);
+    const resized =
+      !previous || previous.width !== width || previous.height !== height;
+    const entry = resized
+      ? {
+          texture: this.createGpuTexture(width, height, mipmaps),
+          bindGroup: null,
+          width,
+          height,
+        }
+      : previous;
+    try {
+      gpu.device.queue.copyExternalImageToTexture(
+        { source },
+        { texture: entry.texture },
+        [width, height],
+      );
+    } catch (error) {
+      if (resized) entry.texture.destroy();
+      throw error;
+    }
+    if (resized) {
+      previous?.texture.destroy();
       this.gpuTextures.set(key, entry);
     }
-    gpu.device.queue.copyExternalImageToTexture(
-      { source },
-      { texture: entry.texture },
-      [width, height],
-    );
     if (mipmaps) this.generateMips(entry.texture);
     entry.bindGroup = this.gpuBindGroup(entry.texture);
   }
@@ -975,6 +1016,7 @@ export class WorkGalleryRenderer {
     this.gpuIndex?.destroy();
     this.gpuUniform?.destroy();
     this.contextGpu?.unconfigure();
+    this.videoScratch = null;
     if (this.gl) {
       for (const entry of this.glTextures.values()) {
         this.gl.deleteTexture(entry.texture);
