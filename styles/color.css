@@ -1,0 +1,13 @@
+:root {
+  --background-primary: oklch(97.015% 0 0);
+  --background-secondary: oklch(100% 0 0);
+  --content-primary: oklch(17.764% 0 0);
+  --border-default: oklch(17.764% 0 0 / 0.08);
+}
+
+@theme inline {
+  --color-background-primary: var(--background-primary);
+  --color-background-secondary: var(--background-secondary);
+  --color-content-primary: var(--content-primary);
+  --color-border-default: var(--border-default);
+}

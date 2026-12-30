@@ -1,9 +1,11 @@
 @import "tailwindcss";
-@import "./hero.css";
-@import "./work.css";
+@import "./color.css";
+@import "./gallery.css";
+
+@custom-variant work-landscape (@media (min-width: 1024px) and (orientation: landscape));
+@custom-variant work-desktop (@media (min-width: 1200px));
 
 :root {
-  --background-primary: #f5f5f5;
   --font-family-heading: var(--font-heading), sans-serif;
   --font-family-body: var(--font-body), sans-serif;
 }
@@ -25,7 +27,7 @@
     margin: 0;
     overscroll-behavior-x: none;
     background-color: var(--background-primary);
-    color: #111111;
+    color: var(--content-primary);
     color-scheme: light;
     font-family: var(--font-family-body);
     cursor: url("/cursor.svg") 1 1, auto;
@@ -34,5 +36,24 @@
   body {
     text-rendering: geometricPrecision;
     font-optical-sizing: auto;
+  }
+}
+
+.home-hero {
+  height: 100svh;
+  min-height: 100svh;
+}
+
+@supports (height: 100dvh) {
+  .home-hero {
+    height: 100dvh;
+    min-height: 100dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-gallery__canvas {
+    /* Keep the shared canvas; roll-in and inertia are skipped in script. */
+    opacity: 1;
   }
 }

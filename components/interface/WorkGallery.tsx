@@ -699,10 +699,12 @@ export function WorkGallery({ projects }: { projects: WorkProject[] }) {
           <section
             key={project.id}
             id={`work-${project.slug}`}
-            className="work-project"
+            className="flex flex-col gap-[var(--work-title-gap)] [scroll-margin-top:24px]"
           >
-            <div className="work-project__copy">
-              <h2>{project.title}</h2>
+            <div className="px-[var(--work-gutter)]">
+              <h2 className="m-0 font-[family-name:var(--font-family-heading)] text-[17px] leading-[1.2] font-medium tracking-[-0.23px] text-content-primary work-landscape:text-[18px] work-desktop:text-[18px]">
+                {project.title}
+              </h2>
             </div>
             <div
               className="work-strip"
