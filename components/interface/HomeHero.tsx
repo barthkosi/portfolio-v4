@@ -6,7 +6,7 @@ const MARK_PATH =
 export function HomeHero() {
   return (
     <section
-      className="home-hero relative isolate box-border flex w-full flex-col justify-between overflow-hidden bg-background-primary pt-[max(24px,env(safe-area-inset-top,0px))] pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(28px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))] text-content-primary md:pt-[max(32px,env(safe-area-inset-top,0px))] md:pr-[max(36px,env(safe-area-inset-right,0px))] md:pb-[max(36px,env(safe-area-inset-bottom,0px))] md:pl-[max(36px,env(safe-area-inset-left,0px))] min-[1200px]:pt-[max(36px,env(safe-area-inset-top,0px))] min-[1200px]:pr-[max(40px,env(safe-area-inset-right,0px))] min-[1200px]:pb-[max(40px,env(safe-area-inset-bottom,0px))] min-[1200px]:pl-[max(40px,env(safe-area-inset-left,0px))]"
+      className="home-hero relative isolate box-border flex w-full flex-col justify-between overflow-hidden bg-background-primary pt-[max(24px,env(safe-area-inset-top,0px))] pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(28px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))] text-content-primary md:max-[1199px]:pt-[max(32px,env(safe-area-inset-top,0px))] md:max-[1199px]:pr-[max(36px,env(safe-area-inset-right,0px))] md:max-[1199px]:pb-[max(36px,env(safe-area-inset-bottom,0px))] md:max-[1199px]:pl-[max(36px,env(safe-area-inset-left,0px))] min-[1200px]:pt-[max(36px,env(safe-area-inset-top,0px))] min-[1200px]:pr-[max(40px,env(safe-area-inset-right,0px))] min-[1200px]:pb-[max(40px,env(safe-area-inset-bottom,0px))] min-[1200px]:pl-[max(40px,env(safe-area-inset-left,0px))]"
       aria-labelledby="hero-statement"
     >
       <Link
@@ -38,7 +38,7 @@ export function HomeHero() {
         </p>
         <h1
           id="hero-statement"
-          className="m-0 max-w-[28em] font-[family-name:var(--font-family-heading)] text-[clamp(22px,5.4vw,28px)] leading-[1.1] font-normal tracking-[-0.03em] text-pretty text-content-primary md:max-w-[32em] md:text-[clamp(28px,2.35vw,34px)] min-[1200px]:text-[32px]"
+          className="m-0 max-w-[28em] font-[family-name:var(--font-family-heading)] text-[clamp(22px,5.4vw,28px)] leading-[1.1] font-normal tracking-[-0.03em] text-pretty text-content-primary md:max-w-[32em] md:max-[1199px]:text-[clamp(28px,2.35vw,34px)] min-[1200px]:text-[32px]"
         >
           Barth is a design engineer at Vyuba Studios, crafting intuitive
           digital products. Over 4+ years he has shaped thoughtful user
