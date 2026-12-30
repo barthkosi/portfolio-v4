@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Inter } from "next/font/google";
-import { PageTransitionProvider } from "@/components/interface/PageTransition";
 import "@/styles/globals.css";
 
 const headingFont = Instrument_Sans({
@@ -98,14 +97,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${headingFont.variable} ${bodyFont.variable}`}
+      className={`${headingFont.variable} ${bodyFont.variable} bg-background-primary text-content-primary`}
     >
-      <body className="antialiased">
-        <PageTransitionProvider>
-          <div id="app-scroll">
-            {children}
-          </div>
-        </PageTransitionProvider>
+      <body className="bg-background-primary text-content-primary antialiased">
+        {children}
       </body>
     </html>
   );

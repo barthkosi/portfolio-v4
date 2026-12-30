@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { preload } from "react-dom";
-import { HeroPrototype } from "@/components/interface/HeroPrototype";
+import { HomeHero } from "@/components/interface/HomeHero";
 
 export const metadata: Metadata = {
   alternates: {
@@ -13,13 +12,5 @@ export const viewport: Viewport = {
 };
 
 export default function Home() {
-  preload("/pt-init.js?v=9", { as: "script", fetchPriority: "high" });
-
-  return (
-    <>
-      <style>{`html,body,#page-transition-cover{background-color:#F5F5F5!important;color-scheme:light}#page-transition-canvas{background-color:transparent!important}`}</style>
-      <HeroPrototype />
-      <script src="/pt-init.js?v=9" async fetchPriority="high" />
-    </>
-  );
+  return <HomeHero />;
 }

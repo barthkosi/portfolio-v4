@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { WorkPrototype } from "@/components/interface/WorkPrototype";
+import { WorkIndex } from "@/components/interface/WorkIndex";
 import { getWorkProjects } from "@/lib/work-projects";
 
 export const dynamic = "force-dynamic";
@@ -17,5 +17,5 @@ export const viewport: Viewport = {
 
 export default async function WorkPage() {
   const projects = await getWorkProjects();
-  return <WorkPrototype projects={projects} />;
+  return <WorkIndex projects={projects} />;
 }
