@@ -4,9 +4,11 @@ import { staticAssetsAdapter } from "@vinext/cloudflare/cache/static-assets-adap
 import { defineConfig } from "vite";
 import vinext from "vinext";
 import { mdxRemarkPlugins } from "./lib/mdx-plugins";
+import rehypeHighlight from "./lib/rehype-highlight.mjs";
 
 const mdxPlugin = mdx({
   remarkPlugins: mdxRemarkPlugins,
+  rehypePlugins: [rehypeHighlight],
 });
 
 export default defineConfig({

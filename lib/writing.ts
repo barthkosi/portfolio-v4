@@ -29,6 +29,7 @@ const POST_LOADERS: Record<string, () => Promise<WritingMdxModule>> = {
   replacement: () => import("@/content/writing/replacement.mdx"),
   lover: () => import("@/content/writing/lover.mdx"),
   performance: () => import("@/content/writing/performance.mdx"),
+  "style-guide": () => import("@/content/writing/style-guide.mdx"),
 };
 
 function isDraftVisible(): boolean {

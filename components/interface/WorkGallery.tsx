@@ -702,7 +702,7 @@ export function WorkGallery({ projects }: { projects: WorkProject[] }) {
             className="flex flex-col gap-[var(--work-title-gap)] [scroll-margin-top:24px]"
           >
             <div className="px-[var(--work-gutter)]">
-              <h2 className="m-0 font-[family-name:var(--font-family-heading)] text-[17px] leading-[1.2] font-medium tracking-[-0.23px] text-content-primary work-landscape:text-[18px] work-desktop:text-[18px]">
+              <h2 className="h2 m-0 text-content-primary">
                 {project.title}
               </h2>
             </div>

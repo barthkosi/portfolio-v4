@@ -1,0 +1,233 @@
+:root {
+  --font-family-heading: var(--font-heading), sans-serif;
+  --font-family-body: var(--font-body), sans-serif;
+  --font-family-label: var(--font-heading), sans-serif;
+
+  --font-sans: var(--font-family-body);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+pre,
+code,
+kbd,
+samp,
+.npm__react-simple-code-editor textarea,
+.npm__react-simple-code-editor pre {
+  font-family: var(--font-mono);
+}
+
+/* Fluid type interpolates between a 375px and a 1200px viewport. */
+@utility h1 {
+  font-family: var(--font-family-heading);
+  font-size: clamp(32px, calc(32px + 16 * (100vw - 375px) / 825), 48px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+@utility h2 {
+  font-family: var(--font-family-heading);
+  font-size: clamp(24px, calc(24px + 4 * (100vw - 375px) / 825), 28px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+@utility h3 {
+  font-family: var(--font-family-heading);
+  font-size: clamp(20px, calc(20px + 4 * (100vw - 375px) / 825), 24px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+@utility h4 {
+  font-family: var(--font-family-heading);
+  font-size: clamp(18px, calc(18px + 2 * (100vw - 375px) / 825), 20px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+@utility h5 {
+  font-family: var(--font-family-heading);
+  font-size: clamp(17px, calc(17px + 1 * (100vw - 375px) / 825), 18px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+@utility h6 {
+  font-family: var(--font-family-heading);
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+@utility body-xs {
+  font-family: var(--font-family-body);
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+@utility body-sm {
+  font-family: var(--font-family-body);
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+@utility body-md {
+  font-family: var(--font-family-body);
+  font-size: 17px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+@utility body-lg {
+  font-family: var(--font-family-body);
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+@utility label-xs {
+  font-family: var(--font-family-label);
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+@utility label-sm {
+  font-family: var(--font-family-label);
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+@utility label-md {
+  font-family: var(--font-family-label);
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+@utility label-lg {
+  font-family: var(--font-family-label);
+  font-size: 17px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+@utility blog-h1 {
+  font-family: var(--font-family-heading);
+  font-size: clamp(36px, calc(36px + 16 * (100vw - 375px) / 825), 52px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 525;
+  text-wrap: balance;
+}
+
+@utility blog-h2 {
+  font-family: var(--font-family-heading);
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  font-weight: 525;
+  text-wrap: balance;
+}
+
+@utility blog-h3 {
+  font-family: var(--font-family-heading);
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  font-weight: 525;
+  text-wrap: balance;
+}
+
+@utility blog-h4 {
+  font-family: var(--font-family-heading);
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  font-weight: 525;
+  text-wrap: balance;
+}
+
+@utility blog-h5 {
+  font-family: var(--font-family-heading);
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  font-weight: 525;
+  text-wrap: balance;
+}
+
+@utility blog-h6 {
+  font-family: var(--font-family-heading);
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  font-weight: 525;
+  text-wrap: balance;
+}
+
+@utility blog-body {
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  line-height: 1.75;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+article .blog-h2 {
+  margin-top: 3rem;
+  margin-bottom: 1em;
+}
+
+article .blog-h3 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.6em;
+}
+
+article .blog-h4,
+article .blog-h5,
+article .blog-h6 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5em;
+}
+
+article .blog-body {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+}
+
+.blog-body a:not([data-heading-anchor]),
+article header a {
+  color: var(--content-primary);
+  text-decoration-line: underline;
+  text-decoration-color: var(--border-default);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.blog-body a:not([data-heading-anchor]):hover,
+article header a:hover {
+  text-decoration-color: var(--content-primary);
+}
+
+[data-heading-anchor] {
+  color: inherit;
+  text-decoration: none;
+}

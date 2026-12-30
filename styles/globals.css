@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./color.css";
+@import "./typography.css";
 @import "./gallery.css";
 
 @custom-variant work-landscape (@media (min-width: 1024px) and (orientation: landscape));

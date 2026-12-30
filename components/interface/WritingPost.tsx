@@ -16,51 +16,35 @@ export function WritingPost({
   const components = useMDXComponents();
 
   return (
-    <div className="min-h-svh bg-background-primary pt-[max(18px,env(safe-area-inset-top,0px))] pb-[max(48px,env(safe-area-inset-bottom,0px))] text-content-primary">
-      <article className="mx-auto flex w-full max-w-[720px] flex-col px-6 sm:px-12 min-[1200px]:px-0">
-        <Link
-          href="/writing"
-          className="inline-flex size-10 items-center justify-center rounded-full border border-border-default bg-background-secondary text-content-primary"
-          aria-label="Back to writing"
-        >
-          <svg
-            aria-hidden="true"
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-          >
-            <path
-              d="M12.5 4.5 7 10l5.5 5.5"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </Link>
-
-        <header className="flex flex-col gap-3 pt-7">
-          <p className="m-0 font-[family-name:var(--font-family-heading)] text-[12px] leading-[1.2] font-normal tracking-[-0.01em] text-content-primary/60 md:text-[13px]">
-            <time dateTime={post.date}>{formatWritingDate(post.date)}</time>
-            {post.genre.length > 0 ? ` · ${post.genre.join(", ")}` : ""}
-            {post.draft ? " · Draft" : ""}
+    <div className="min-h-svh bg-background-primary text-content-primary">
+      <article className="relative mx-auto w-full max-w-[1200px] px-6 pt-28 pb-16 sm:px-8 sm:pt-32">
+        <header className="mx-auto flex max-w-[52rem] flex-col items-center text-center">
+          <p className="label-sm m-0 flex flex-wrap items-center justify-center gap-x-2 text-content-primary">
+            {post.genre.length > 0 ? <span>{post.genre.join(", ")}</span> : null}
+            <Link
+              href="/writing"
+              className="border-l border-border-default pl-4 text-content-primary no-underline"
+            >
+              Writing
+            </Link>
+            <span className="border-l border-border-default pl-4">
+              <time dateTime={post.date}>{formatWritingDate(post.date)}</time>
+              {post.draft ? " · Draft" : ""}
+            </span>
           </p>
-          <h1 className="m-0 font-[family-name:var(--font-family-heading)] text-[clamp(28px,7.2vw,34px)] leading-[1.15] font-medium tracking-[-0.03em] text-pretty">
-            {post.title}
-          </h1>
+          <h1 className="blog-h1 mt-7 text-content-primary">{post.title}</h1>
           {post.description ? (
-            <p className="m-0 font-[family-name:var(--font-family-body)] text-[16px] leading-[1.55] tracking-[-0.01em] text-pretty text-content-primary/70">
+            <p className="blog-body mt-5 max-w-[58ch] text-pretty text-content-primary">
               {post.description}
             </p>
           ) : null}
           {post.liveLink ? (
-            <p className="m-0 pt-1">
+            <p className="blog-body mt-4">
               <a
                 href={post.liveLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-[family-name:var(--font-family-body)] text-[15px] leading-[1.4] text-content-primary underline decoration-border-default underline-offset-[3px]"
+                className="text-content-primary"
               >
                 Open live link
               </a>
@@ -68,17 +52,16 @@ export function WritingPost({
           ) : null}
         </header>
 
-        {cover ? (
-          <img
-            src={cover}
-            alt={post.title}
-            width={post.coverWidth}
-            height={post.coverHeight}
-            className="mt-8 block h-auto w-full rounded-[16px] bg-background-secondary"
-          />
-        ) : null}
-
-        <div className="pt-4 pb-8">
+        <div className="mx-auto mt-14 w-full max-w-[720px] sm:mt-16">
+          {cover ? (
+            <img
+              src={cover}
+              alt={post.title}
+              width={post.coverWidth}
+              height={post.coverHeight}
+              className="mb-8 block h-auto w-full max-w-none rounded-[16px] bg-background-secondary lg:-mx-8 lg:w-[calc(100%+64px)]"
+            />
+          ) : null}
           <Content components={components} />
         </div>
       </article>
