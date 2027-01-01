@@ -2,37 +2,34 @@
 
 import { useEffect, useRef, useState, type VideoHTMLAttributes } from "react";
 
-function PlayIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      width="10"
-      height="10"
-      viewBox="0 0 10 10"
-      fill="none"
-      className="size-[10px] shrink-0"
-    >
-      <path
-        d="M9.39015 4.99991L2.89343 8.75079V1.24902L9.39015 4.99991Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
+/* Drawn on a 10px square. */
+const PLAY_PATH = "M9.39 5L2.893 8.751V1.249Z";
+const PAUSE_PATH =
+  "M2.6 1.5H3.6A.6 .6 0 0 1 4.2 2.1V7.9A.6 .6 0 0 1 3.6 8.5H2.6A.6 .6 0 0 1 2 7.9V2.1A.6 .6 0 0 1 2.6 1.5ZM6.4 1.5H7.4A.6 .6 0 0 1 8 2.1V7.9A.6 .6 0 0 1 7.4 8.5H6.4A.6 .6 0 0 1 5.8 7.9V2.1A.6 .6 0 0 1 6.4 1.5Z";
 
-function PauseIcon() {
+/*
+  Hidden until hover or keyboard focus on mouse-like inputs, always visible on
+  touch. Goes on the pill and icon, not the button: see AdaptiveIcon.
+*/
+const REVEAL =
+  "transition-opacity duration-150 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:opacity-0 group-hover/video:opacity-100 group-has-focus-visible/video:opacity-100";
+
+/*
+  Turns the video behind it black or white, whichever contrasts, and masks that
+  to the icon. An ancestor with a backdrop-filter, opacity, or blend mode would
+  cut it off from the video, so the blurred pill has to stay a sibling.
+  Not clip-path: Chromium drops the filter inside a rounded overflow clip.
+*/
+function AdaptiveIcon({ path }: { path: string }) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="${path}"/></svg>`;
+  const maskImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+
   return (
-    <svg
+    <span
       aria-hidden="true"
-      width="10"
-      height="10"
-      viewBox="0 0 10 10"
-      fill="none"
-      className="size-[10px] shrink-0"
-    >
-      <rect x="2" y="1.5" width="2.2" height="7" rx="0.6" fill="currentColor" />
-      <rect x="5.8" y="1.5" width="2.2" height="7" rx="0.6" fill="currentColor" />
-    </svg>
+      className={`relative block size-[10px] shrink-0 [backdrop-filter:blur(4px)_grayscale(1)_contrast(100)_invert(1)] ${REVEAL}`}
+      style={{ maskImage, WebkitMaskImage: maskImage }}
+    />
   );
 }
 
@@ -89,7 +86,7 @@ export function WritingVideo({
 
   return (
     <figure className="flex w-full flex-col gap-2 lg:-mx-8 lg:w-[calc(100%+64px)]">
-      <div className="relative w-full overflow-hidden rounded-[16px] bg-tertiary">
+      <div className="group/video relative w-full overflow-hidden rounded-[16px] bg-tertiary">
         <video
           ref={videoRef}
           autoPlay={autoPlay}
@@ -120,9 +117,13 @@ export function WritingVideo({
           onClick={handleTogglePlayback}
           aria-label={isPlaying ? "Pause video" : "Play video"}
           aria-pressed={isPlaying}
-          className="absolute right-[9px] bottom-[9px] z-10 flex size-6 cursor-pointer items-center justify-center rounded-[8px] bg-tertiary text-content-primary backdrop-blur-sm transition-[color,transform,background-color] duration-150 hover:text-content-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:scale-[0.94]"
+          className="absolute right-[9px] bottom-[9px] z-10 flex size-6 cursor-pointer items-center justify-center rounded-[8px] transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:scale-[0.94]"
         >
-          {isPlaying ? <PauseIcon /> : <PlayIcon />}
+          <span
+            aria-hidden="true"
+            className={`absolute inset-0 rounded-[8px] bg-tertiary backdrop-blur-sm ${REVEAL}`}
+          />
+          <AdaptiveIcon path={isPlaying ? PAUSE_PATH : PLAY_PATH} />
         </button>
       </div>
 

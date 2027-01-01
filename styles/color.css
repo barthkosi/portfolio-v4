@@ -118,18 +118,30 @@
   color: var(--content-inverse);
 }
 
+/*
+  Longhands, not the `border` shorthand: Tailwind orders utilities by property,
+  and the shorthand lands after `border-b-0` and friends, overriding them.
+*/
 @utility border-default {
-  border: 1px solid var(--border-default);
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--border-default);
 }
 
 @utility border-t-default {
-  border-top: 1px solid var(--border-default);
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: var(--border-default);
 }
 
 @utility border-b-default {
-  border-bottom: 1px solid var(--border-default);
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: var(--border-default);
 }
 
 @utility border-l-default {
-  border-left: 1px solid var(--border-default);
+  border-left-style: solid;
+  border-left-width: 1px;
+  border-left-color: var(--border-default);
 }
