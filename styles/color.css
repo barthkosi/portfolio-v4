@@ -1,13 +1,87 @@
 :root {
-  --background-primary: oklch(97.015% 0 0);
-  --background-secondary: oklch(100% 0 0);
-  --content-primary: oklch(17.764% 0 0);
-  --border-default: oklch(17.764% 0 0 / 0.08);
+  color-scheme: light;
+
+  /* Background */
+  --background-primary: oklch(100% 0 0);
+  --background-secondary: oklch(97.02% 0 0);
+  --background-tertiary: oklch(18.22% 0 0 / 0.04);
+  --background-inverse: oklch(18.22% 0 0);
+  --background-brand: oklch(62.77% 0.1774 250.3);
+
+  /* Content */
+  --content-primary: oklch(18.22% 0 0);
+  --content-secondary: oklch(37.53% 0 0);
+  --content-tertiary: oklch(54.86% 0 0);
+  --content-inverse: oklch(100% 0 0);
+
+  /* Border */
+  --border-default: oklch(13.44% 0 0 / 0.03);
+
+  /* Code */
+  --code-function: oklch(49.49% 0.1801 257.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    /* Background */
+    --background-primary: oklch(0% 0 0);
+    --background-secondary: oklch(18.22% 0 0);
+    --background-tertiary: oklch(100% 0 0 / 0.04);
+    --background-inverse: oklch(100% 0 0);
+    --background-brand: oklch(62.77% 0.1774 250.3);
+
+    /* Content */
+    --content-primary: oklch(100% 0 0);
+    --content-secondary: oklch(85.76% 0 0);
+    --content-tertiary: oklch(70.58% 0 0);
+    --content-inverse: oklch(18.22% 0 0);
+
+    /* Border */
+    --border-default: oklch(100% 0 0 / 0.03);
+
+    /* Code */
+    --code-function: oklch(49.49% 0.1801 257.6);
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Background */
+  --background-primary: oklch(0% 0 0);
+  --background-secondary: oklch(18.22% 0 0);
+  --background-tertiary: oklch(100% 0 0 / 0.04);
+  --background-inverse: oklch(100% 0 0);
+  --background-brand: oklch(62.77% 0.1774 250.3);
+
+  /* Content */
+  --content-primary: oklch(100% 0 0);
+  --content-secondary: oklch(85.76% 0 0);
+  --content-tertiary: oklch(70.58% 0 0);
+  --content-inverse: oklch(18.22% 0 0);
+
+  /* Border */
+  --border-default: oklch(100% 0 0 / 0.03);
+
+  /* Code */
+  --code-function: oklch(49.49% 0.1801 257.6);
 }
 
 @theme inline {
   --color-background-primary: var(--background-primary);
   --color-background-secondary: var(--background-secondary);
+  --color-background-tertiary: var(--background-tertiary);
+  --color-background-inverse: var(--background-inverse);
+  --color-background-brand: var(--background-brand);
+
   --color-content-primary: var(--content-primary);
+  --color-content-secondary: var(--content-secondary);
+  --color-content-tertiary: var(--content-tertiary);
+  --color-content-inverse: var(--content-inverse);
+
   --color-border-default: var(--border-default);
+
+  --color-code-function: var(--code-function);
 }

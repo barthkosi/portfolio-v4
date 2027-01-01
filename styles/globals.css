@@ -29,7 +29,6 @@
     overscroll-behavior-x: none;
     background-color: var(--background-primary);
     color: var(--content-primary);
-    color-scheme: light;
     font-family: var(--font-family-body);
     cursor: url("/cursor.svg") 1 1, auto;
   }

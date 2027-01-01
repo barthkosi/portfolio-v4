@@ -220,7 +220,7 @@ article .npm__react-simple-code-editor pre {
   font-size: 0.9em;
   line-height: normal;
   letter-spacing: 0;
-  font-weight: 400;
+  font-weight: 450;
   padding: 0.1em 0.35em;
   border-radius: 6px;
   background-color: var(--background-secondary);
@@ -232,7 +232,7 @@ article .npm__react-simple-code-editor pre {
   font-size: 13px;
   line-height: 1.71;
   letter-spacing: 0;
-  font-weight: 400;
+  font-weight: 450;
   border: 1px solid var(--border-default);
   border-radius: 16px;
   background-color: var(--background-secondary);
@@ -337,7 +337,15 @@ article figure {
 }
 
 article figcaption {
-  margin-top: 0.857143em;
+  margin-top: 0.5rem;
+}
+
+.writing-video-player::-webkit-media-controls,
+.writing-video-player::-webkit-media-controls-panel,
+.writing-video-player::-webkit-media-controls-play-button,
+.writing-video-player::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
 }
 
 article .blog-table th,
@@ -367,4 +375,8 @@ article .blog-code-block code {
   box-shadow: none;
   font: inherit;
   color: inherit;
+}
+
+article .blog-code-block pre.prism-code {
+  background: transparent !important;
 }

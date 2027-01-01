@@ -4,7 +4,10 @@ import { WritingPost } from "@/components/interface/WritingPost";
 import { getWritingPost, getWritingPosts } from "@/lib/writing";
 
 export const viewport: Viewport = {
-  themeColor: "#F5F5F5",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 export async function generateStaticParams() {

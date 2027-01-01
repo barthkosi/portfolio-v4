@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Inter, JetBrains_Mono } from "next/font/google";
+import { Google_Sans_Code, Instrument_Sans, Inter } from "next/font/google";
+import DevToolsLoader from "@/components/DevToolsLoader";
 import "@/styles/globals.css";
 
 const headingFont = Instrument_Sans({
@@ -14,9 +15,8 @@ const bodyFont = Inter({
   variable: "--font-body",
 });
 
-const monoFont = JetBrains_Mono({
+const monoFont = Google_Sans_Code({
   subsets: ["latin"],
-  weight: ["400"],
   variable: "--font-mono-face",
 });
 
@@ -92,7 +92,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#F5F5F5",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 export default function RootLayout({
@@ -107,6 +110,7 @@ export default function RootLayout({
     >
       <body className="bg-background-primary text-content-primary antialiased">
         {children}
+        <DevToolsLoader />
       </body>
     </html>
   );

@@ -12,7 +12,9 @@ import {
   type TableHTMLAttributes,
   type VideoHTMLAttributes,
 } from "react";
+import { WritingCodeBlock } from "@/components/interface/WritingCodeBlock";
 import { WritingPlayground } from "@/components/interface/WritingPlayground";
+import { WritingVideo } from "@/components/interface/WritingVideo";
 import { resolveWritingMediaSrc } from "@/lib/writing-media";
 
 function slugify(value: string): string {
@@ -93,16 +95,18 @@ export function Figure({
   const numericHeight = typeof height === "number" ? height : undefined;
 
   return (
-    <figure className="flex w-full flex-col lg:-mx-8 lg:w-[calc(100%+64px)]">
-      <img
-        src={resolved}
-        alt={alt ?? caption ?? ""}
-        width={numericWidth}
-        height={numericHeight}
-        className="block h-auto w-full max-w-none rounded-[16px] bg-background-secondary"
-      />
+    <figure className="flex w-full flex-col gap-2 lg:-mx-8 lg:w-[calc(100%+64px)]">
+      <div className="w-full overflow-hidden rounded-[16px] bg-background-tertiary">
+        <img
+          src={resolved}
+          alt={alt ?? caption ?? ""}
+          width={numericWidth}
+          height={numericHeight}
+          className="block h-auto w-full max-w-none"
+        />
+      </div>
       {caption ? (
-        <figcaption className="blog-caption m-0 text-center text-content-primary">
+        <figcaption className="blog-caption m-0! text-center text-content-secondary">
           {caption}
         </figcaption>
       ) : null}
@@ -134,21 +138,12 @@ export function Video({
   if (!resolved) return null;
 
   return (
-    <figure className="flex w-full flex-col lg:-mx-8 lg:w-[calc(100%+64px)]">
-      <video
-        {...props}
-        src={resolved}
-        poster={resolvedPoster ?? undefined}
-        controls
-        playsInline
-        className="block h-auto w-full max-w-none rounded-[16px] bg-background-secondary"
-      />
-      {caption ? (
-        <figcaption className="blog-caption m-0 text-center text-content-primary">
-          {caption}
-        </figcaption>
-      ) : null}
-    </figure>
+    <WritingVideo
+      {...props}
+      src={resolved}
+      poster={resolvedPoster ?? undefined}
+      caption={caption}
+    />
   );
 }
 
@@ -183,21 +178,16 @@ export function Callout({
 export function CodeBlock({
   children,
   language,
+  title,
 }: {
   children?: ReactNode;
   language?: string;
+  title?: string;
 }) {
   return (
-    <div className="my-8 lg:-mx-4 lg:w-[calc(100%+32px)]">
-      <div className="blog-code-block overflow-hidden text-content-primary">
-        {language ? (
-          <div className="border-b border-border-default px-4 py-3">
-            <span className="blog-eyebrow text-content-primary">{language}</span>
-          </div>
-        ) : null}
-        <pre className="m-0 overflow-x-auto p-4 text-content-primary">{children}</pre>
-      </div>
-    </div>
+    <WritingCodeBlock language={language} title={title}>
+      {children}
+    </WritingCodeBlock>
   );
 }
 
@@ -226,15 +216,27 @@ function MdxLink({
   );
 }
 
-function languageFromPre(children: ReactNode): string | undefined {
+function metaFromPre(children: ReactNode): {
+  language?: string;
+  title?: string;
+} {
   const child = Children.toArray(children)[0];
-  if (!isValidElement<{ className?: string; "data-language"?: string }>(child)) {
-    return undefined;
+  if (
+    !isValidElement<{
+      className?: string;
+      "data-language"?: string;
+      "data-title"?: string;
+    }>(child)
+  ) {
+    return {};
   }
-  if (child.props["data-language"]) return child.props["data-language"];
+  const title = child.props["data-title"];
+  if (child.props["data-language"]) {
+    return { language: child.props["data-language"], title };
+  }
   const className = child.props.className ?? "";
   const match = className.match(/language-([a-z0-9-]+)/i);
-  return match?.[1];
+  return { language: match?.[1], title };
 }
 
 const components: MDXComponents = {
@@ -328,9 +330,14 @@ const components: MDXComponents = {
       </code>
     );
   },
-  pre: ({ children }: HTMLAttributes<HTMLPreElement>) => (
-    <CodeBlock language={languageFromPre(children)}>{children}</CodeBlock>
-  ),
+  pre: ({ children }: HTMLAttributes<HTMLPreElement>) => {
+    const { language, title } = metaFromPre(children);
+    return (
+      <CodeBlock language={language} title={title}>
+        {children}
+      </CodeBlock>
+    );
+  },
   img: ({
     src,
     alt,
