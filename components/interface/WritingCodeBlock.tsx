@@ -272,7 +272,7 @@ function LanguageIcon({ lang }: { lang: string }) {
       return (
         <span
           aria-hidden="true"
-          className="inline-flex size-4 shrink-0 items-center justify-center rounded-[4px] bg-background-tertiary text-content-tertiary"
+          className="inline-flex size-4 shrink-0 items-center justify-center rounded-[4px] bg-tertiary text-content-tertiary"
         >
           <svg viewBox="0 0 12 12" className="size-2.5" fill="none">
             <path
@@ -394,13 +394,13 @@ export function WritingCodeBlock({
     <div className="my-8 lg:-mx-4 lg:w-[calc(100%+32px)]">
       <div className="flex flex-col items-start">
         <div className="flex h-9 w-full items-center justify-between pr-1">
-          <div className="relative z-10 flex h-9 items-center gap-[6px] rounded-t-[12px] border border-b-0 border-border-default bg-background-secondary px-3 py-2 after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-background-secondary">
+          <div className="relative z-10 flex h-9 items-center gap-[6px] rounded-t-[12px] border-default border-b-0 bg-secondary px-3 py-2.5 after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-secondary">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 rounded-t-[11px] bg-gradient-to-b from-[oklch(13.44%_0_0_/_0.06)] to-transparent"
             />
             <LanguageIcon lang={normalizedLang} />
-            <span className="relative font-[family-name:var(--font-family-body)] text-[12px] leading-[20px] font-normal tracking-normal whitespace-nowrap text-content-tertiary">
+            <span className="label-xs relative whitespace-nowrap text-content-tertiary">
               {label}
             </span>
             <svg
@@ -413,7 +413,7 @@ export function WritingCodeBlock({
             >
               <path
                 d="M0 0H1A12 12 0 0 0 13 12V13H0V0Z"
-                fill="var(--background-secondary)"
+                fill="var(--bg-secondary)"
               />
               <path
                 d="M0.5 0A12.5 12.5 0 0 0 13 12.5"
@@ -428,16 +428,16 @@ export function WritingCodeBlock({
             onClick={handleCopy}
             aria-label={copied ? "Copied code" : "Copy code"}
             title={copied ? "Copied" : "Copy code"}
-            className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[8px] p-1 text-content-tertiary transition-colors duration-150 hover:bg-background-tertiary hover:text-content-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background-brand active:scale-[0.96]"
+            className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[8px] p-1 text-content-tertiary transition-colors duration-150 hover:bg-tertiary hover:text-content-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:scale-[0.96]"
           >
             {copied ? <CheckIcon /> : <CopyIcon />}
           </button>
         </div>
 
-        <div className="w-full overflow-hidden rounded-tr-[12px] rounded-b-[12px] border border-border-default bg-background-secondary">
+        <div className="w-full overflow-hidden rounded-tr-[12px] rounded-b-[12px] border-default bg-secondary">
           <pre
             ref={preRef}
-            className="m-0 overflow-x-auto bg-transparent p-3 font-[family-name:var(--font-mono)] text-[12px] leading-[18px] font-[450] text-content-primary [&_code]:m-0 [&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:[font:inherit] [&_code]:text-inherit [&_code]:shadow-none"
+            className="code m-0 overflow-x-auto bg-transparent p-3 text-content-primary [&_code]:m-0 [&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:[font:inherit] [&_code]:text-inherit [&_code]:shadow-none"
           >
             {children}
           </pre>

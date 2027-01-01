@@ -6,7 +6,7 @@ const MARK_PATH =
 export function HomeHero() {
   return (
     <section
-      className="home-hero relative isolate box-border flex w-full flex-col justify-between overflow-hidden bg-background-primary pt-[max(24px,env(safe-area-inset-top,0px))] pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(28px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))] text-content-primary md:max-[1199px]:pt-[max(32px,env(safe-area-inset-top,0px))] md:max-[1199px]:pr-[max(36px,env(safe-area-inset-right,0px))] md:max-[1199px]:pb-[max(36px,env(safe-area-inset-bottom,0px))] md:max-[1199px]:pl-[max(36px,env(safe-area-inset-left,0px))] min-[1200px]:pt-[max(36px,env(safe-area-inset-top,0px))] min-[1200px]:pr-[max(40px,env(safe-area-inset-right,0px))] min-[1200px]:pb-[max(40px,env(safe-area-inset-bottom,0px))] min-[1200px]:pl-[max(40px,env(safe-area-inset-left,0px))]"
+      className="home-hero relative isolate box-border flex w-full flex-col justify-between overflow-hidden bg-primary pt-[max(24px,env(safe-area-inset-top,0px))] pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(28px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))] text-content-primary md:max-[1199px]:pt-[max(32px,env(safe-area-inset-top,0px))] md:max-[1199px]:pr-[max(36px,env(safe-area-inset-right,0px))] md:max-[1199px]:pb-[max(36px,env(safe-area-inset-bottom,0px))] md:max-[1199px]:pl-[max(36px,env(safe-area-inset-left,0px))] min-[1200px]:pt-[max(36px,env(safe-area-inset-top,0px))] min-[1200px]:pr-[max(40px,env(safe-area-inset-right,0px))] min-[1200px]:pb-[max(40px,env(safe-area-inset-bottom,0px))] min-[1200px]:pl-[max(40px,env(safe-area-inset-left,0px))]"
       aria-labelledby="hero-statement"
     >
       <Link

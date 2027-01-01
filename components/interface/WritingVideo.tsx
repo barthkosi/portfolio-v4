@@ -89,7 +89,7 @@ export function WritingVideo({
 
   return (
     <figure className="flex w-full flex-col gap-2 lg:-mx-8 lg:w-[calc(100%+64px)]">
-      <div className="relative w-full overflow-hidden rounded-[16px] bg-background-tertiary">
+      <div className="relative w-full overflow-hidden rounded-[16px] bg-tertiary">
         <video
           ref={videoRef}
           autoPlay={autoPlay}
@@ -120,7 +120,7 @@ export function WritingVideo({
           onClick={handleTogglePlayback}
           aria-label={isPlaying ? "Pause video" : "Play video"}
           aria-pressed={isPlaying}
-          className="absolute right-[9px] bottom-[9px] z-10 flex size-6 cursor-pointer items-center justify-center rounded-[8px] bg-background-tertiary text-content-secondary backdrop-blur-sm transition-[color,transform,background-color] duration-150 hover:text-content-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background-brand active:scale-[0.94]"
+          className="absolute right-[9px] bottom-[9px] z-10 flex size-6 cursor-pointer items-center justify-center rounded-[8px] bg-tertiary text-content-primary backdrop-blur-sm transition-[color,transform,background-color] duration-150 hover:text-content-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:scale-[0.94]"
         >
           {isPlaying ? <PauseIcon /> : <PlayIcon />}
         </button>

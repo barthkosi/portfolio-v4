@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Google_Sans_Code, Instrument_Sans, Inter } from "next/font/google";
+import {
+  Google_Sans_Code,
+  Google_Sans_Flex,
+  Instrument_Sans,
+} from "next/font/google";
 import DevToolsLoader from "@/components/DevToolsLoader";
 import "@/styles/globals.css";
 
@@ -9,14 +13,16 @@ const headingFont = Instrument_Sans({
   variable: "--font-heading",
 });
 
-const bodyFont = Inter({
+const sansFlex = Google_Sans_Flex({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: "variable",
+  axes: ["ROND", "opsz", "wdth"],
   variable: "--font-body",
 });
 
 const monoFont = Google_Sans_Code({
   subsets: ["latin"],
+  weight: "variable",
   variable: "--font-mono-face",
 });
 
@@ -106,9 +112,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${headingFont.variable} ${bodyFont.variable} ${monoFont.variable} bg-background-primary text-content-primary`}
+      className={`${headingFont.variable} ${sansFlex.variable} ${monoFont.variable} bg-primary text-content-primary`}
     >
-      <body className="bg-background-primary text-content-primary antialiased">
+      <body className="bg-primary text-content-primary antialiased">
         {children}
         <DevToolsLoader />
       </body>

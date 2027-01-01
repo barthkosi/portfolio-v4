@@ -27,7 +27,7 @@
   body {
     margin: 0;
     overscroll-behavior-x: none;
-    background-color: var(--background-primary);
+    background-color: var(--bg-primary);
     color: var(--content-primary);
     font-family: var(--font-family-body);
     cursor: url("/cursor.svg") 1 1, auto;
@@ -35,7 +35,8 @@
 
   body {
     text-rendering: geometricPrecision;
-    font-optical-sizing: auto;
+    font-optical-sizing: none;
+    font-variation-settings: var(--type-flex);
   }
 }
 

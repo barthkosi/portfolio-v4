@@ -96,7 +96,7 @@ export function Figure({
 
   return (
     <figure className="flex w-full flex-col gap-2 lg:-mx-8 lg:w-[calc(100%+64px)]">
-      <div className="w-full overflow-hidden rounded-[16px] bg-background-tertiary">
+      <div className="w-full overflow-hidden rounded-[16px] bg-tertiary">
         <img
           src={resolved}
           alt={alt ?? caption ?? ""}
@@ -155,7 +155,7 @@ export function Callout({
   title?: string;
 }) {
   return (
-    <aside className="my-8 flex gap-3 rounded-xl bg-background-secondary px-5 py-4 text-content-primary">
+    <aside className="my-8 flex gap-3 rounded-xl bg-secondary px-5 py-4 text-content-primary">
       <span className="mt-1 shrink-0 text-content-primary" aria-hidden="true">
         <svg width="1.25rem" height="1.25rem" viewBox="0 0 24 24" fill="none">
           <path
@@ -366,7 +366,7 @@ const components: MDXComponents = {
   th: ({ children, ...props }: HTMLAttributes<HTMLTableCellElement>) => (
     <th
       {...props}
-      className="border-b border-border-default px-3 text-content-primary"
+      className="border-b-default px-3 text-content-primary"
     >
       {children}
     </th>
@@ -374,7 +374,7 @@ const components: MDXComponents = {
   td: ({ children, ...props }: HTMLAttributes<HTMLTableCellElement>) => (
     <td
       {...props}
-      className="border-b border-border-default px-3 text-content-primary"
+      className="border-b-default px-3 text-content-primary"
     >
       {children}
     </td>
